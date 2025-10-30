@@ -1,0 +1,388 @@
+/* styles/globals.css */
+
+body {
+  background-color: #121212;
+  color: #f0f0f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #4dc9e6;
+  margin: 0;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #999;
+}
+
+.error {
+  background-color: #440000;
+  border: 1px solid #ff4444;
+  color: #ffcccc;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1rem; /* Reduced margin */
+}
+
+button {
+  padding: 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+button:nth-of-type(1) {
+  background-color: #005f9e;
+  color: white;
+}
+
+button:nth-of-type(1):hover {
+  background-color: #007ac1;
+}
+
+button:nth-of-type(2) {
+  background-color: #008080;
+  color: white;
+}
+
+button:nth-of-type(2):hover {
+  background-color: #00a0a0;
+}
+
+button:disabled {
+  background-color: #444;
+  color: #888;
+  cursor: not-allowed;
+}
+
+/* New button container */
+.view-button-container {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.view-button {
+  background-color: #3d3d3d;
+  color: #f0f0f0;
+  border: 1px solid #555;
+  width: 50%;
+}
+
+.view-button:hover:not(:disabled) {
+  background-color: #555;
+  border-color: #777;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #444;
+  padding-bottom: 0.5rem;
+}
+
+.card-title-1 {
+  color: #58a6ff;
+}
+
+.card-title-2 {
+  color: #4dc9e6;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+}
+
+.card li span:first-child {
+  color: #aaa;
+}
+
+.card li span:last-child {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 600;
+  color: #f0f0f0;
+}
+
+/* --- vvv NEW TOAST STYLES vvv --- */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #00a0a0;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  animation: fadeInOut 3s ease-in-out;
+  z-index: 100;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* --- vvv NEW MODAL STYLES vvv --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.modal-content {
+  background-color: #1e1e1e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #444;
+  width: 90%;
+  max-width: 1000px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #444;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #f0f0f0;
+  font-size: 1.5rem;
+}
+
+.modal-header button {
+  background: #555;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.modal-header button:hover {
+  background: #777;
+}
+
+.modal-body {
+  flex-grow: 1;
+  overflow: hidden; /* Hide outer scrollbar */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.modal-table-container {
+  overflow-y: auto; /* Add scroll to each container */
+  height: 100%;
+}
+
+.modal-table-container h3 {
+  color: #58a6ff;
+  position: sticky;
+  top: 0;
+  background: #1e1e1e; /* Match content bg */
+  padding-bottom: 0.5rem;
+}
+
+.modal-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modal-table th,
+.modal-table td {
+  border: 1px solid #444;
+  padding: 0.5rem;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.modal-table th {
+  background-color: #333;
+  color: #4dc9e6;
+  position: sticky;
+  top: 38px; /* Account for h3 */
+}
+/* ... (all your existing styles up to .modal-table th) ... */
+
+
+/* --- vvv NEW GRAPH STYLES vvv --- */
+
+.graph-button-container {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.graph-button {
+  background-color: #7b00a0;
+  color: #f0f0f0;
+  border: 1px solid #a000d6;
+  width: 50%;
+}
+
+.graph-button:hover:not(:disabled) {
+  background-color: #a000d6;
+  border-color: #c040ff;
+}
+
+.graph-modal-content {
+  background-color: #1e1e1e;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #444;
+  width: 95vw;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.graph-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #444;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+}
+
+.graph-modal-header h2 {
+  margin: 0;
+  color: #f0f0f0;
+  font-size: 1.5rem;
+}
+
+.graph-modal-header button {
+  background: #555;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.graph-modal-header button:hover {
+  background: #777;
+}
+
+.graph-modal-body {
+  flex-grow: 1;
+  display: flex;
+  gap: 1rem;
+  overflow: hidden; /* Important */
+}
+
+.graph-container {
+  flex-grow: 1;
+  background-color: #111;
+  border-radius: 8px;
+  border: 1px solid #333;
+  position: relative; /* For the graph library */
+}
+
+.graph-info-sidebar {
+  flex-shrink: 0;
+  width: 300px;
+  background-color: #2a2a2a;
+  border-radius: 8px;
+  border: 1px solid #444;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.graph-info-sidebar h3 {
+  margin-top: 0;
+  color: #4dc9e6;
+  border-bottom: 1px solid #555;
+  padding-bottom: 0.5rem;
+}
+
+.graph-info-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.graph-info-sidebar li {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.graph-info-sidebar li span {
+  color: #aaa;
+  display: block;
+  font-size: 0.8rem;
+}
